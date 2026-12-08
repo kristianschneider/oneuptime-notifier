@@ -15,7 +15,7 @@
 
 </div>
 
-<p align="center"><img src="docs/toolbar.png" alt="The toolbar above the embedded dashboard: back, home, connection status, notifications and settings"></p>
+<p align="center"><img src="docs/dashboard.png" alt="The app: a slim toolbar with back, home, connection status, notifications and settings above the embedded OneUptime dashboard"></p>
 
 ## Features
 
