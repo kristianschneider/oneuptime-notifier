@@ -1,0 +1,16 @@
+{
+  "name": "oneuptime-notifier",
+  "version": "0.3.0",
+  "description": "Unofficial Linux desktop app for OneUptime",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0"
+  },
+  "private": true
+}

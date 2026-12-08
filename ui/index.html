@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneUptime</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mode-full">
+  <!-- Toolbar shown above the dashboard -->
+  <nav id="bar" aria-label="App toolbar">
+    <button id="nav-back" class="icon-btn" title="Back" aria-label="Back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button id="nav-home" class="icon-btn" title="Dashboard home" aria-label="Dashboard home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>
+    </button>
+    <img src="icon.svg" alt="" width="24" height="24" class="logo">
+    <span class="brand">OneUptime</span>
+    <span id="bar-status" class="bar-status"><span class="dot"></span><span class="label"></span></span>
+    <span class="spacer"></span>
+    <button id="bell" class="icon-btn" title="Recent notifications" aria-label="Recent notifications">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg>
+      <span id="badge" class="badge" hidden></span>
+    </button>
+    <button id="gear" class="icon-btn" title="Notifications & settings" aria-label="Notifications and settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </nav>
+
+  <!-- Full view: sign-in, settings -->
+  <main id="full">
+    <header>
+      <button id="back-to-dashboard" class="primary" hidden>← Back to dashboard</button>
+      <img src="icon.svg" alt="" width="36" height="36">
+      <div>
+        <h1>OneUptime</h1>
+        <p class="muted">Desktop app with notifications · unofficial</p>
+      </div>
+    </header>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <form id="login" class="card" hidden>
+      <h2>Sign in</h2>
+      <label>Server <input name="server" type="url" required value="https://oneuptime.com" autocomplete="url"></label>
+      <label>Email <input name="email" type="email" required autocomplete="username"></label>
+      <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+      <button type="submit" class="primary">Sign in</button>
+      <p class="muted small">Signs in both the dashboard and the notifications. This computer is registered as a browser push device in each of your projects.</p>
+    </form>
+
+    <form id="twofactor" class="card" hidden>
+      <h2>Two-factor code</h2>
+      <label id="method-row">Authenticator <select name="method"></select></label>
+      <label><span id="code-label">Code from your authenticator app</span>
+        <input name="code" inputmode="numeric" autocomplete="one-time-code" required></label>
+      <label class="check"><input name="backup" type="checkbox"> Use a backup code instead</label>
+      <div class="row">
+        <button type="submit" class="primary">Verify</button>
+        <button type="button" id="cancel-2fa">Back</button>
+      </div>
+    </form>
+
+    <section id="main" hidden>
+      <div class="card status">
+        <span id="dot" class="dot"></span>
+        <div>
+          <strong id="conn-text"></strong>
+          <div class="muted small" id="account"></div>
+        </div>
+      </div>
+
+      <div class="card" id="recent-card">
+        <h2>Recent notifications</h2>
+        <ul id="recent" class="list"></ul>
+        <p id="no-recent" class="muted small">Nothing yet. Use “Send test” below to check that popups work.</p>
+      </div>
+
+      <div class="card">
+        <div class="row between">
+          <h2>Registered in</h2>
+          <button id="resync" class="small-btn" title="Register in projects you joined since">Refresh</button>
+        </div>
+        <ul id="devices" class="list"></ul>
+        <p id="no-devices" class="muted small" hidden>Not registered in any project yet. This happens once the push channel is connected.</p>
+      </div>
+
+      <div class="card">
+        <h2>Settings</h2>
+        <label class="check"><input id="autostart" type="checkbox"> Start at login (in the background)</label>
+        <p class="muted small">Closing the window keeps the app running in the top bar. Quit it from the tray menu.</p>
+        <button id="logout" class="danger">Sign out and unregister this computer</button>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
