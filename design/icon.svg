@@ -2,5 +2,4 @@
   <rect x="16" y="16" width="480" height="480" rx="112" fill="#0f172a"/>
   <path d="M256 104c-62 0-104 46-104 108v70l-36 52c-8 12 0 26 14 26h252c14 0 22-14 14-26l-36-52v-70c0-62-42-108-104-108z" fill="#f8fafc"/>
   <path d="M212 380a44 44 0 0 0 88 0z" fill="#f8fafc"/>
-  <circle cx="356" cy="148" r="54" fill="#ef4444" stroke="#0f172a" stroke-width="16"/>
 </svg>

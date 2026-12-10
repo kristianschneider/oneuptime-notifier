@@ -2995,7 +2995,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "oneuptime_notifier"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "aes-gcm",
  "anyhow",
@@ -3019,6 +3019,7 @@ dependencies = [
  "tokio-tungstenite",
  "url",
  "uuid",
+ "zbus 5.19.0",
 ]
 
 [[package]]

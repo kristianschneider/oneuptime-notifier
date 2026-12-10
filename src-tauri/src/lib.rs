@@ -1,4 +1,5 @@
 mod api;
+mod indicators;
 pub mod ece;
 pub mod push;
 pub mod store;
@@ -57,6 +58,8 @@ struct Runtime {
     error: Option<String>,
     recent: VecDeque<Received>,
     unread: u32,
+    /// An unread page asked for attention.
+    urgent_unread: bool,
     mode: Mode,
     /// Debug builds only: lay out the toolbar around a sample page, signed out.
     demo: bool,
@@ -91,6 +94,13 @@ fn now() -> u64 {
 
 fn notify_ui(app: &AppHandle) {
     let _ = app.emit_to(PANEL, "state-changed", ());
+    let core = app.state::<Shared>();
+    let live = core.signed_in();
+    let look = {
+        let rt = core.rt.lock().unwrap();
+        indicators::Look { live: live && rt.connection == "connected", unread: rt.unread, urgent: rt.urgent_unread }
+    };
+    indicators::show(app, look);
 }
 
 fn percent_decode(value: &str) -> String {
@@ -337,6 +347,7 @@ fn set_mode_now(app: &AppHandle, mode: Mode) {
         rt.mode = mode;
         if mode == Mode::Full {
             rt.unread = 0;
+            rt.urgent_unread = false;
         }
     }
     layout(app);
@@ -533,6 +544,7 @@ fn show_notification(core: &Shared, plain: &[u8]) {
         rt.recent.push_front(Received { title: title.clone(), body: body.clone(), url: url.clone(), at: now() });
         rt.recent.truncate(50);
         rt.unread += 1;
+        rt.urgent_unread |= urgent;
     }
     let app = core.app().clone();
     notify_ui(&app);
@@ -802,8 +814,8 @@ pub fn run() {
             let settings_item = MenuItem::with_id(app, "settings", "Notifications & settings", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&dashboard_item, &settings_item, &quit])?;
-            TrayIconBuilder::with_id("main")
-                .icon(app.default_window_icon().cloned().expect("app icon"))
+            TrayIconBuilder::with_id(indicators::TRAY_ID)
+                .icon(indicators::tray_image(indicators::Look { live: false, unread: 0, urgent: false }))
                 .tooltip("OneUptime")
                 .menu(&menu)
                 .on_menu_event(|app, event| match event.id.as_ref() {

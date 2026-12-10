@@ -23,6 +23,7 @@
 - 🖥️ **The dashboard, built in.** The window is the OneUptime dashboard under a slim toolbar. Clicking a notification opens the incident or alert right there.
 - 🔑 **One sign-in.** Sign in once with email, password and 2FA. The app and the dashboard share the session, so you never type it twice.
 - 🛡️ **Secrets in GNOME Keyring.** Tokens and push keys never touch a plain file while a keyring is running.
+- 🔴 **Icons that tell you something.** The tray icon gets a red dot for unread pages and turns grey when pages can't arrive, for example while signed out or offline. On the Ubuntu Dock or Dash to Dock, the app icon shows the unread count and highlights for pages that ask for attention.
 - 🚀 **Runs quietly.** Optional start at login, a tray icon, and closing the window keeps it listening.
 
 <p align="center"><img src="docs/sign-in.png" width="480" alt="The sign-in view"></p>
